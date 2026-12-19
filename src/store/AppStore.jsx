@@ -1,10 +1,10 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { createEmptyData, createSampleData } from "../data/sample";
+import { createEmptyData } from "../data/empty";
 import { todayKey } from "../utils/date";
 import { uid } from "../utils/ids";
 
-const STORAGE_KEY = "cadence:v1";
+const STORAGE_KEY = "cadence:data";
 const Store = createContext(null);
 
 function load() {
@@ -14,8 +14,8 @@ function load() {
       const data = JSON.parse(raw);
       if (data && Array.isArray(data.tasks)) return { ...createEmptyData(), ...data, settings: { ...createEmptyData().settings, ...data.settings } };
     }
-  } catch { /* fall through to sample data */ }
-  return createSampleData();
+  } catch { /* fall through to an empty workspace */ }
+  return createEmptyData();
 }
 
 export function isValidBackup(data) {
@@ -112,7 +112,6 @@ export function AppStoreProvider({ children }) {
       // settings & data
       setSettings: (patch) => update((d) => { Object.assign(d.settings, patch); }),
       replaceAll: (next) => setData({ ...createEmptyData(), ...next, settings: { ...createEmptyData().settings, ...next.settings } }),
-      loadSample: () => setData(createSampleData()),
       clearAll: () => setData((prev) => ({ ...createEmptyData(), settings: { ...prev.settings } })),
     };
   }, [update, toast]);

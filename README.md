@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. The first visit loads realistic demo data (about 200 days). Settings → **Clear all data** starts fresh, **Load demo data** brings it back.
+Open http://localhost:5173. The app starts empty: add your name in Settings, then your first tasks, habits and goals. Settings → **Clear all data** starts over at any time.
 
 ```bash
 npm run build     # production build in dist/
@@ -34,7 +34,7 @@ Stack: React 18 (JavaScript), Vite, Tailwind CSS, React Router, Lucide icons, Re
 | Analytics | Weekly score with the factors behind it and the change from last week, daily/weekly/monthly trends, most productive weekdays, time by category or priority, estimates vs reality, habit consistency, month vs month. |
 | Journal | The three evening questions, notes and mood, calendar of entries, search, mood vs score over time, writing streak. |
 | Monthly review | Totals, completion, average score, best days, habits kept, goals achieved and missed, challenges finished, what improved, what needs attention, and tips for next month. Copy as text. |
-| Settings | Name, daily goal, theme, focus/break lengths, browser reminders, JSON backup and restore, CSV export of tasks, demo data, clear all. |
+| Settings | Name, daily goal, theme, focus/break lengths, browser reminders, JSON backup and restore, CSV export of tasks, clear all. |
 
 Also: Pomodoro focus mode (press **F**) that logs minutes to the task, command palette (**⌘K / Ctrl+K**), quick add (**N**) that understands `#study !high @evening 45m tomorrow`, in-app reminders under the bell, and a mobile tab bar.
 
@@ -61,7 +61,7 @@ src/
     tasks/          task form, task row, quick add
     ui/             cards, rings, sparklines, bars, modals, drawer, checkbox, segmented control
   utils/            dates, statistics, quick-add parser, reminders
-  data/             constants and demo data
+  data/             constants and the empty starting data
   styles/           themes, grainy background, Tailwind entry
 ```
 

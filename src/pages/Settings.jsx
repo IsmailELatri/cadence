@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Bell, Database, FileJson, FileSpreadsheet, Palette, RotateCcw, Timer, Trash2, Upload, User } from "lucide-react";
+import { Bell, Database, FileJson, FileSpreadsheet, Palette, Timer, Trash2, Upload, User } from "lucide-react";
 import { Card, CardHeader, Field, Modal } from "../components/ui";
 import { THEMES } from "../data/constants";
 import { isValidBackup, useStore } from "../store/AppStore";
@@ -103,7 +103,6 @@ export default function Settings() {
           <button type="button" className="btn-ghost justify-start" onClick={exportCsv}><FileSpreadsheet size={15} />Export tasks (CSV)</button>
           <button type="button" className="btn-ghost justify-start" onClick={() => file.current?.click()}><Upload size={15} />Restore from backup</button>
           <input ref={file} type="file" accept="application/json,.json" className="hidden" onChange={importJson} />
-          <button type="button" className="btn-ghost justify-start" onClick={() => setConfirm({ title: "Load the demo data?", text: "Your current data will be replaced with realistic sample data. Export a backup first if you want to keep it.", label: "Load demo", run: () => { actions.loadSample(); toast("Demo data loaded"); } })}><RotateCcw size={15} />Load demo data</button>
           <button type="button" className="btn-ghost justify-start hover:!text-rose" onClick={() => setConfirm({ title: "Start fresh?", text: "All tasks, habits, goals, challenges and journal entries will be deleted. Settings stay.", label: "Delete everything", danger: true, run: () => { actions.clearAll(); toast("All data cleared"); } })}><Trash2 size={15} />Clear all data</button>
         </div>
       </Card>
