@@ -18,7 +18,18 @@ npm run build     # production build in dist/
 npm run preview   # serve the build
 ```
 
-Stack: React 18 (JavaScript), Vite, Tailwind CSS, React Router, Lucide icons, Recharts.
+Stack: React 18 (JavaScript), Vite, Tailwind CSS, React Router, Lucide icons, Recharts, vite-plugin-pwa.
+
+## Install as an app (PWA)
+
+Cadence is a Progressive Web App. Once it is served over HTTPS (or on localhost):
+
+- **Chrome / Edge / Android**: click **Install app** in the top bar or in Settings → App, or use the browser menu → Install.
+- **iPhone / iPad**: open it in Safari → Share → **Add to Home Screen**.
+
+After the first visit it works offline: the app shell is cached by a service worker and your data is in localStorage. When a new version is deployed you get an **Update** button in a toast.
+
+Deploy the `dist/` folder to any static host with HTTPS. `vercel.json` (Vercel) and `public/_redirects` (Netlify) send every route to `index.html`.
 
 ## What's inside
 

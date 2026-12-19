@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
-import { Bell, Database, FileJson, FileSpreadsheet, Palette, Timer, Trash2, Upload, User } from "lucide-react";
+import { Bell, CheckCircle2, Database, Download, FileJson, FileSpreadsheet, Palette, Share, Smartphone, Timer, Trash2, Upload, User } from "lucide-react";
+import { usePwa } from "../hooks/usePwa";
 import { Card, CardHeader, Field, Modal } from "../components/ui";
 import { THEMES } from "../data/constants";
 import { isValidBackup, useStore } from "../store/AppStore";
@@ -22,6 +23,7 @@ const csvCell = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"
 export default function Settings() {
   const { data, actions, toast, setTheme } = useStore();
   const file = useRef(null);
+  const pwa = usePwa();
   const [confirm, setConfirm] = useState(null);
   const s = data.settings;
   const size = new Blob([JSON.stringify(data)]).size;
@@ -95,6 +97,27 @@ export default function Settings() {
           <p className="mt-2 text-xs text-faint">In-app reminders under the bell icon are always on.</p>
         </Card>
       </div>
+
+      <Card delay={140}>
+        <CardHeader title={<span className="flex items-center gap-2"><Smartphone size={16} />App</span>} extra={pwa.online ? "Online" : "Offline"} />
+        {pwa.installed ? (
+          <p className="flex items-center gap-2 text-sm"><CheckCircle2 size={16} className="text-green" />Cadence is installed on this device and works offline.</p>
+        ) : pwa.canInstall ? (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-muted">Install Cadence to open it like a normal app, from your home screen or dock, even without internet.</p>
+            <button type="button" className="btn-primary" onClick={pwa.install}><Download size={15} />Install app</button>
+          </div>
+        ) : pwa.ios ? (
+          <ol className="list-decimal space-y-1 pl-5 text-sm text-muted">
+            <li>Open this page in Safari.</li>
+            <li>Tap <Share size={14} className="inline -translate-y-px" /> Share.</li>
+            <li>Choose <span className="font-semibold text-ink">Add to Home Screen</span>.</li>
+          </ol>
+        ) : (
+          <p className="text-sm text-muted">To install, use your browser's menu: <span className="font-semibold text-ink">Install app</span> or <span className="font-semibold text-ink">Add to Home screen</span> (Chrome, Edge, Samsung Internet). The button appears here when the browser allows it.</p>
+        )}
+        <p className="mt-3 text-xs text-faint">Your data stays in this browser on this device. An installed app and the browser tab share the same data.</p>
+      </Card>
 
       <Card delay={160}>
         <CardHeader title={<span className="flex items-center gap-2"><Database size={16} />Data & backup</span>} extra={`${(size / 1024).toFixed(0)} KB · ${data.tasks.length} tasks · ${Object.keys(data.journal).length} journal entries`} />

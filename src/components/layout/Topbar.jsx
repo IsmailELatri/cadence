@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Bell, Menu, Moon, Palette, PanelLeft, Pause, Play, Search, Sun, Timer } from "lucide-react";
+import { Bell, Download, Menu, Moon, Palette, PanelLeft, Pause, Play, Search, Sun, Timer, WifiOff } from "lucide-react";
+import { usePwa } from "../../hooks/usePwa";
 import { THEMES } from "../../data/constants";
 import { useStore } from "../../store/AppStore";
 import { useUi } from "../../store/UiStore";
@@ -29,6 +30,7 @@ export default function Topbar({ collapsed, setCollapsed }) {
   const { data, today, setTheme } = useStore();
   const { viewDate, goLive, setPaletteOpen, setNavOpen, timer, timerControls, setFocusOpen } = useUi();
   const { pathname } = useLocation();
+  const pwa = usePwa();
   const navigate = useNavigate();
   const theme = data.settings.theme;
   const bell = usePopover();
@@ -65,7 +67,7 @@ export default function Topbar({ collapsed, setCollapsed }) {
   const timerActive = timer.running || timer.left !== (timer.mode === "focus" ? data.settings.focusMinutes : data.settings.breakMinutes) * 60;
 
   return (
-    <header className="sticky top-0 z-20 -mx-3 mb-4 flex items-center gap-2 bg-[rgb(var(--base)/.55)] px-3 pb-2 pt-3 backdrop-blur-xl sm:-mx-4 sm:px-4 lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:pt-0 lg:backdrop-blur-none">
+    <header className="safe-top sticky top-0 z-20 -mx-3 mb-4 flex items-center gap-2 bg-[rgb(var(--base)/.55)] px-3 pb-2 backdrop-blur-xl sm:-mx-4 sm:px-4 lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:pt-0 lg:backdrop-blur-none">
       <button type="button" className="icon-btn lg:hidden" onClick={() => setNavOpen(true)} aria-label="Open menu"><Menu size={16} /></button>
       <button type="button" className="icon-btn hidden lg:inline-grid" onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}><PanelLeft size={16} /></button>
       <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-2 text-sm sm:flex">
@@ -88,6 +90,13 @@ export default function Topbar({ collapsed, setCollapsed }) {
             <button type="button" className="grid h-7 w-7 place-items-center rounded-full hover:bg-line/15" onClick={() => (timer.running ? timerControls.pause() : timerControls.start())} aria-label={timer.running ? "Pause timer" : "Resume timer"}>{timer.running ? <Pause size={13} /> : <Play size={13} />}</button>
           </span>
         ) : null}
+
+        {!pwa.online && <span className="flex h-9 items-center gap-1.5 rounded-full bg-amber/15 px-3 text-xs font-semibold text-amber" title="Offline: your data is saved on this device"><WifiOff size={14} /><span className="hidden sm:inline">Offline</span></span>}
+        {pwa.canInstall && (
+          <button type="button" onClick={pwa.install} className="hidden h-9 items-center gap-1.5 rounded-full bg-accent/15 px-3 text-sm font-semibold text-accent transition hover:bg-accent/25 sm:flex">
+            <Download size={14} />Install app
+          </button>
+        )}
 
         {viewDate ? (
           <button type="button" onClick={goLive} className="flex h-9 items-center gap-2 rounded-full bg-amber/15 px-3 text-sm font-semibold text-amber" title="Back to live">

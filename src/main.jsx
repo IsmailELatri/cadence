@@ -6,14 +6,17 @@ import "./styles/index.css";
 import App from "./App";
 import { AppStoreProvider } from "./store/AppStore";
 import { UiProvider } from "./store/UiStore";
+import { PwaProvider } from "./hooks/usePwa";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
       <AppStoreProvider>
-        <UiProvider>
-          <App />
-        </UiProvider>
+        <PwaProvider>
+          <UiProvider>
+            <App />
+          </UiProvider>
+        </PwaProvider>
       </AppStoreProvider>
     </BrowserRouter>
   </React.StrictMode>,
