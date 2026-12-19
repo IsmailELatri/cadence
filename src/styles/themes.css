@@ -1,0 +1,70 @@
+/* Three looks from the reference: frosted glass (light), aurora glass (dark), mono (flat dark). */
+:root,
+[data-theme="glass"] {
+  color-scheme: light;
+  --base: 230 238 250;
+  --ink: 15 23 42;
+  --muted: 82 94 120;
+  --faint: 128 138 160;
+  --line: 100 116 150;
+  --surface: 255 255 255;
+  --surface-a: 0.55;
+  --raised: 255 255 255;
+  --card-border: 255 255 255;
+  --card-border-a: 0.75;
+  --accent: 59 130 246;
+  --c-blue: 59 130 246;
+  --c-violet: 168 85 247;
+  --c-teal: 20 184 166;
+  --c-amber: 245 158 11;
+  --c-rose: 244 63 94;
+  --c-green: 22 163 74;
+  --shadow-card: 0 1px 2px rgb(30 41 80 / .04), 0 12px 32px -12px rgb(30 41 80 / .18), inset 0 1px 0 rgb(255 255 255 / .8);
+  --shadow-pop: 0 24px 60px -20px rgb(30 41 80 / .35);
+}
+
+[data-theme="aurora"] {
+  color-scheme: dark;
+  --base: 7 10 26;
+  --ink: 238 242 255;
+  --muted: 160 168 198;
+  --faint: 112 120 152;
+  --line: 160 170 230;
+  --surface: 18 22 46;
+  --surface-a: 0.5;
+  --raised: 38 44 82;
+  --card-border: 160 170 255;
+  --card-border-a: 0.12;
+  --accent: 96 165 250;
+  --c-blue: 96 165 250;
+  --c-violet: 192 132 252;
+  --c-teal: 45 212 191;
+  --c-amber: 251 191 36;
+  --c-rose: 251 113 133;
+  --c-green: 74 222 128;
+  --shadow-card: 0 1px 0 rgb(255 255 255 / .04) inset, 0 20px 40px -20px rgb(0 0 0 / .6);
+  --shadow-pop: 0 30px 70px -20px rgb(0 0 0 / .8);
+}
+
+[data-theme="mono"] {
+  color-scheme: dark;
+  --base: 10 10 12;
+  --ink: 236 236 240;
+  --muted: 152 152 162;
+  --faint: 104 104 114;
+  --line: 255 255 255;
+  --surface: 24 24 27;
+  --surface-a: 0.92;
+  --raised: 40 40 45;
+  --card-border: 255 255 255;
+  --card-border-a: 0.06;
+  --accent: 167 139 250;
+  --c-blue: 167 139 250;
+  --c-violet: 129 112 214;
+  --c-teal: 196 181 253;
+  --c-amber: 251 191 36;
+  --c-rose: 248 113 113;
+  --c-green: 74 222 128;
+  --shadow-card: 0 1px 0 rgb(255 255 255 / .03) inset;
+  --shadow-pop: 0 30px 70px -20px rgb(0 0 0 / .9);
+}

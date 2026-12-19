@@ -1,0 +1,60 @@
+@import "./themes.css";
+@import "./bg-grainy.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; background: rgb(var(--base)); }
+  html, body { overflow-x: clip; }
+  main .grid > * { min-width: 0; }
+  body { @apply bg-transparent text-ink font-sans antialiased; font-feature-settings: "cv11", "ss01"; }
+  ::selection { background: rgb(var(--accent) / .25); }
+  :focus-visible { outline: 2px solid rgb(var(--accent) / .7); outline-offset: 2px; border-radius: 10px; }
+  input, select, textarea { color: inherit; }
+  input[type="date"]::-webkit-calendar-picker-indicator, input[type="time"]::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; }
+  [data-theme="aurora"] input[type="date"]::-webkit-calendar-picker-indicator,
+  [data-theme="mono"] input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
+}
+
+@layer components {
+  .glass {
+    background: rgb(var(--surface) / var(--surface-a));
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgb(var(--card-border) / var(--card-border-a));
+    box-shadow: var(--shadow-card);
+  }
+  .card { @apply glass rounded-card p-4 sm:p-5 min-w-0; }
+  .card-title { @apply text-[15px] font-semibold tracking-[-0.01em] text-ink; }
+  .label { @apply text-[13px] font-medium text-muted; }
+  .num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium; background: rgb(var(--raised) / .6); border: 1px solid rgb(var(--line) / .14); }
+  .field {
+    @apply w-full rounded-xl px-3 py-2.5 text-sm outline-none transition placeholder:text-faint;
+    background: rgb(var(--raised) / .65);
+    border: 1px solid rgb(var(--line) / .18);
+  }
+  .field:focus { border-color: rgb(var(--accent) / .6); box-shadow: 0 0 0 4px rgb(var(--accent) / .14); }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn text-white; background: rgb(var(--accent)); box-shadow: 0 8px 20px -10px rgb(var(--accent) / .9); }
+  [data-theme="mono"] .btn-primary { color: #0b0b0c; }
+  .btn-primary:hover { filter: brightness(1.07); }
+  .btn-ghost { @apply btn text-ink; background: rgb(var(--raised) / .6); border: 1px solid rgb(var(--line) / .16); }
+  .btn-ghost:hover { background: rgb(var(--raised) / .95); }
+  .icon-btn { @apply inline-grid h-9 w-9 place-items-center rounded-full text-muted transition hover:text-ink active:scale-95; background: rgb(var(--raised) / .55); border: 1px solid rgb(var(--line) / .14); }
+  .divide-soft > * + * { border-top: 1px solid rgb(var(--line) / .12); }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: rgb(var(--line) / .3) transparent; }
+}
+
+/* Circular theme reveal (View Transitions API) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 2; }
+
+/* Recharts polish */
+.recharts-wrapper, .recharts-surface { outline: none; }
+.recharts-cartesian-axis-tick-value { fill: rgb(var(--faint)); font-size: 11px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

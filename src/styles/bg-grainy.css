@@ -1,0 +1,43 @@
+/* styles-kit: Grainy gradients START */
+.bg-grainy {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden;
+  pointer-events: none;
+  background: rgb(var(--base));
+  transition: background-color .4s ease;
+}
+.bg-grainy .blob {
+  position: absolute; border-radius: 50%;
+  filter: blur(90px);
+  animation: grainy-drift 60s ease-in-out infinite alternate;
+  transition: background-color .6s ease, opacity .6s ease;
+}
+.bg-grainy .b1 { width: 55vw; height: 55vw; top: -18vw; left: -12vw; }
+.bg-grainy .b2 { width: 48vw; height: 48vw; top: -10vw; right: -14vw; animation-duration: 72s; animation-delay: -20s; }
+.bg-grainy .b3 { width: 50vw; height: 50vw; bottom: -22vw; left: 18vw; animation-duration: 80s; animation-delay: -40s; }
+.bg-grainy .b4 { width: 38vw; height: 38vw; bottom: -12vw; right: -6vw; animation-duration: 66s; animation-delay: -10s; }
+
+[data-theme="glass"] .bg-grainy .b1 { background: #BFDBFE; opacity: .95; }
+[data-theme="glass"] .bg-grainy .b2 { background: #A7F3D0; opacity: .7; }
+[data-theme="glass"] .bg-grainy .b3 { background: #DDD6FE; opacity: .9; }
+[data-theme="glass"] .bg-grainy .b4 { background: #FBCFE8; opacity: .75; }
+[data-theme="aurora"] .bg-grainy .b1 { background: #1E3A8A; opacity: .7; }
+[data-theme="aurora"] .bg-grainy .b2 { background: #0F766E; opacity: .35; }
+[data-theme="aurora"] .bg-grainy .b3 { background: #6D28D9; opacity: .5; }
+[data-theme="aurora"] .bg-grainy .b4 { background: #BE185D; opacity: .25; }
+[data-theme="mono"] .bg-grainy .blob { opacity: 0; }
+
+.bg-grainy::after {
+  content: ""; position: absolute; inset: 0;
+  opacity: .14; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="mono"] .bg-grainy::after { opacity: .05; }
+.bg-grainy.is-paused .blob { animation-play-state: paused; }
+
+@keyframes grainy-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, 4vw, 0) scale(1.08); }
+  100% { transform: translate3d(-4vw, -3vw, 0) scale(.95); }
+}
+@media (prefers-reduced-motion: reduce) { .bg-grainy .blob { animation: none; } }
+/* styles-kit: Grainy gradients END */
