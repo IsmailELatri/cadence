@@ -29,7 +29,9 @@ Cadence is a Progressive Web App. Once it is served over HTTPS (or on localhost)
 
 After the first visit it works offline: the app shell is cached by a service worker and your data is in localStorage. When a new version is deployed you get an **Update** button in a toast.
 
-Deploy the `dist/` folder to any static host with HTTPS. `vercel.json` (Vercel) and `public/_redirects` (Netlify) send every route to `index.html`.
+**Live on GitHub Pages:** https://ismailelatri.github.io/cadence/ . Every push to `main` rebuilds it (`.github/workflows/deploy.yml` builds with `BASE_PATH=/cadence/` and publishes `dist/` to the `gh-pages` branch).
+
+It also deploys as-is to any static host with HTTPS. `vercel.json` (Vercel) and `public/_redirects` (Netlify) send every route to `index.html`; build without `BASE_PATH` there.
 
 ## What's inside
 

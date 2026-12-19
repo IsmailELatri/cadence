@@ -48,7 +48,7 @@ export default function Topbar({ collapsed, setCollapsed }) {
     let sent;
     try { sent = JSON.parse(localStorage.getItem(`${NOTIFIED_KEY}:push`) || "[]"); } catch { sent = []; }
     const fresh = notes.filter((n) => !sent.includes(n.id));
-    fresh.slice(0, 3).forEach((n) => { try { new Notification(n.title, { body: n.text, icon: "/favicon.svg", tag: n.id }); } catch { /* ignore */ } });
+    fresh.slice(0, 3).forEach((n) => { try { new Notification(n.title, { body: n.text, icon: `${import.meta.env.BASE_URL}favicon.svg`, tag: n.id }); } catch { /* ignore */ } });
     if (fresh.length) localStorage.setItem(`${NOTIFIED_KEY}:push`, JSON.stringify([...sent, ...fresh.map((n) => n.id)].slice(-200)));
   }, [notes, data.settings.notifications]);
 
